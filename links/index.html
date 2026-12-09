@@ -16,8 +16,8 @@
   --mute:#a6a29b;
   --ac:#d8ff3e;
   --ac-fg:#0a0a0a;
-  --glass-border:rgba(255,255,255,.14);
-  --glass-highlight:rgba(255,255,255,.24);
+  --glass-border:rgba(255,255,255,.15);
+  --glass-highlight:rgba(255,255,255,.26);
   --ease:cubic-bezier(.22,1,.36,1);
   --d:'Syne','Helvetica Neue',sans-serif;
   --b:'Inter',system-ui,sans-serif;
@@ -66,39 +66,99 @@ a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:
   z-index:1;
 }
 
-/* Topbar Glass */
+/* Topbar com Rotating Badge em Glass + Status */
 .topbar{
   position:absolute;
-  top:16px;
+  top:14px;
   left:16px;
   right:16px;
   z-index:10;
   display:flex;
   justify-content:space-between;
-  align-items:center;
+  align-items:flex-start;
 }
-.brand-pill,
+
+.rot-badge{
+  position:relative;
+  width:86px;
+  height:86px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(150deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.035) 100%);
+  backdrop-filter:blur(20px) saturate(165%);
+  -webkit-backdrop-filter:blur(20px) saturate(165%);
+  border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-highlight), 0 10px 28px rgba(0,0,0,.45);
+  transition:transform .35s var(--ease), border-color .3s var(--ease);
+}
+.rot-badge:hover{
+  transform:scale(1.05);
+  border-color:rgba(216,255,62,.48);
+}
+.rot-badge:active{transform:scale(.96)}
+
+.rot-ring{
+  position:absolute;
+  inset:3px;
+  width:calc(100% - 6px);
+  height:calc(100% - 6px);
+  animation:spin 16s linear infinite;
+}
+.rot-badge:hover .rot-ring{
+  animation-duration:10s;
+}
+.rot-ring text{
+  font-family:var(--b);
+  font-size:8.3px;
+  font-weight:600;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  fill:rgba(242,240,235,.86);
+}
+.rot-ring .sep{
+  fill:var(--ac);
+  font-size:10px;
+}
+
+.rot-center{
+  position:relative;
+  z-index:2;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:rgba(10,10,10,.68);
+  border:1px solid rgba(255,255,255,.14);
+  display:grid;
+  place-items:center;
+  transition:transform .3s var(--ease), border-color .3s var(--ease);
+}
+.rot-badge:hover .rot-center{
+  transform:scale(1.06);
+  border-color:rgba(216,255,62,.5);
+}
+.rot-center img{
+  width:20px;
+  height:20px;
+  object-fit:contain;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
 .status-pill{
+  margin-top:8px;
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  background:rgba(14,14,14,.48);
+  gap:6px;
+  background:rgba(14,14,14,.52);
   backdrop-filter:blur(18px) saturate(150%);
   -webkit-backdrop-filter:blur(18px) saturate(150%);
   border:1px solid var(--glass-border);
   box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 24px rgba(0,0,0,.35);
   border-radius:99px;
-}
-.brand-pill{
-  padding:6px 13px 6px 8px;
-  font-size:12px;
-  font-weight:500;
-  transition:background .25s var(--ease),border-color .25s var(--ease);
-}
-.brand-pill:hover{background:rgba(255,255,255,.1);border-color:var(--glass-highlight)}
-.brand-pill img{width:20px;height:20px;object-fit:contain;border-radius:50%}
-.status-pill{
-  gap:6px;
   padding:6px 12px;
   font-size:11px;
   letter-spacing:.04em;
@@ -193,7 +253,7 @@ a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:
 }
 .glass-surface:active{transform:scale(.985)}
 
-/* Slot de seta deslizante (slide-out / slide-in) */
+/* Slot de seta deslizante para frente (slide-out / slide-in) */
 .arr-slot{
   position:relative;
   overflow:hidden;
@@ -215,11 +275,8 @@ a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:
 .arr-slot .arr-in{
   position:absolute;
   inset:0;
-  transform:translate(-110%, 110%);
+  transform:translateX(-115%);
   opacity:0;
-}
-.arr-slot.down .arr-in{
-  transform:translateY(-115%);
 }
 
 /* 1. Pílula WhatsApp em vidro fosco com CTA lima */
@@ -271,11 +328,11 @@ a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:
   box-shadow:0 8px 24px rgba(216,255,62,.42);
 }
 .pill-card:hover .arr-slot .arr-out{
-  transform:translate(110%, -110%);
+  transform:translateX(115%);
   opacity:0;
 }
 .pill-card:hover .arr-slot .arr-in{
-  transform:translate(0, 0);
+  transform:translateX(0);
   opacity:1;
 }
 
@@ -329,11 +386,11 @@ a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:
   transform:scale(1.06);
 }
 .media-card:hover .arr-slot .arr-out{
-  transform:translate(110%, -110%);
+  transform:translateX(115%);
   opacity:0;
 }
 .media-card:hover .arr-slot .arr-in{
-  transform:translate(0, 0);
+  transform:translateX(0);
   opacity:1;
 }
 
@@ -395,12 +452,12 @@ a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:
   height:18px;
   font-size:15px;
 }
-.bento-box:hover .arr-slot.down .arr-out{
-  transform:translateY(115%);
+.bento-box:hover .arr-slot .arr-out{
+  transform:translateX(115%);
   opacity:0;
 }
-.bento-box:hover .arr-slot.down .arr-in{
-  transform:translateY(0);
+.bento-box:hover .arr-slot .arr-in{
+  transform:translateX(0);
   opacity:1;
 }
 .bento-box b{
@@ -502,9 +559,18 @@ textarea.bf-in{min-height:80px;resize:vertical;margin-bottom:0}
 
 <main class="wrap">
   <div class="topbar">
-    <a class="brand-pill" href="https://mtbraz.github.io/claude-workspace/" target="_blank" rel="noopener noreferrer">
-      <img src="../logo.png" alt="MB Design">
-      <span>MB Design</span>
+    <a class="rot-badge" href="https://mtbraz.github.io/claude-workspace/" target="_blank" rel="noopener noreferrer" aria-label="MB Design e Desenvolvimento — Portfólio">
+      <svg class="rot-ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <path id="badgePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+        </defs>
+        <text>
+          <textPath href="#badgePath" startOffset="0%" textLength="226">DESIGN <tspan class="sep">•</tspan> DESENVOLVIMENTO <tspan class="sep">•</tspan></textPath>
+        </text>
+      </svg>
+      <span class="rot-center">
+        <img src="../logo.png" alt="MB Design">
+      </span>
     </a>
     <div class="status-pill"><i class="dot"></i><span>Agenda aberta</span></div>
   </div>
@@ -535,8 +601,8 @@ textarea.bf-in{min-height:80px;resize:vertical;margin-bottom:0}
       <span class="pill-cta">
         <span>Chamar</span>
         <span class="arr-slot" aria-hidden="true">
-          <i class="arr-out">↗</i>
-          <i class="arr-in">↗</i>
+          <i class="arr-out">→</i>
+          <i class="arr-in">→</i>
         </span>
       </span>
     </a>
@@ -552,8 +618,8 @@ textarea.bf-in{min-height:80px;resize:vertical;margin-bottom:0}
       </div>
       <span class="media-arr">
         <span class="arr-slot" aria-hidden="true">
-          <i class="arr-out">↗</i>
-          <i class="arr-in">↗</i>
+          <i class="arr-out">→</i>
+          <i class="arr-in">→</i>
         </span>
       </span>
     </a>
@@ -567,9 +633,9 @@ textarea.bf-in{min-height:80px;resize:vertical;margin-bottom:0}
       <button type="button" class="bento-box" id="open-bf">
         <div class="top-i">
           <span>Orçamento</span>
-          <span class="arr-slot down" aria-hidden="true">
-            <i class="arr-out">↗</i>
-            <i class="arr-in">↓</i>
+          <span class="arr-slot" aria-hidden="true">
+            <i class="arr-out">→</i>
+            <i class="arr-in">→</i>
           </span>
         </div>
         <b>Iniciar projeto agora</b>
@@ -607,7 +673,7 @@ textarea.bf-in{min-height:80px;resize:vertical;margin-bottom:0}
       <input class="bf-in" id="bf-name" type="text" placeholder="Seu nome ou marca">
       <textarea class="bf-in" id="bf-desc" placeholder="Resumo rápido da ideia..."></textarea>
     </div>
-    <a class="bf-submit" id="bf-wa" target="_blank" rel="noopener noreferrer">Enviar briefing no WhatsApp ↗</a>
+    <a class="bf-submit" id="bf-wa" target="_blank" rel="noopener noreferrer">Enviar briefing no WhatsApp →</a>
   </div>
 </div>
 
