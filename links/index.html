@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matheus Braz — Links · MB Design e Desenvolvimento</title>
+<meta name="description" content="Links oficiais de Matheus Braz · Co-fundador da MB Design e Desenvolvimento. UI/UX Design, Branding, Landing Pages e Soluções Digitais.">
+<link rel="icon" href="../public/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --fg:#f2f0eb;
+  --mute:#9a968f;
+  --line:rgba(242,240,235,.12);
+  --ac:#d8ff3e;
+  --ac-fg:#0a0a0a;
+  --card:rgba(22,22,22,.82);
+  --card-solid:#141414;
+  --d:'Syne','Helvetica Neue',sans-serif;
+  --b:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font:400 15px/1.5 var(--b);
+  -webkit-font-smoothing:antialiased;
+  min-height:100svh;
+  display:flex;
+  justify-content:center;
+  padding:0 16px 40px;
+}
+a,button{color:inherit;text-decoration:none;font:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+
+/* container mobile-first estilo frame */
+.wrap{
+  width:100%;
+  max-width:440px;
+  position:relative;
+}
+
+/* barra superior discreta */
+.topbar{
+  position:absolute;
+  top:16px;
+  left:16px;
+  right:16px;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(10,10,10,.62);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:6px 12px 6px 8px;
+  font-size:12px;
+  font-weight:500;
+}
+.brand-pill img{width:20px;height:20px;object-fit:contain;border-radius:50%}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(10,10,10,.62);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:6px 12px;
+  font-size:11px;
+  letter-spacing:.04em;
+  color:var(--fg);
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--ac);
+  box-shadow:0 0 10px var(--ac);
+}
+
+/* hero com foto e fade editorial */
+.hero{
+  position:relative;
+  margin:0 -16px;
+  padding:290px 24px 26px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+.hero-bg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 18%;
+  filter:contrast(1.06) brightness(.92);
+}
+/* degradê suave dissolvendo a foto no fundo #0a0a0a */
+.hero-bg::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 25%, transparent 35%, rgba(10,10,10,.65) 100%),
+    linear-gradient(180deg, rgba(10,10,10,.25) 0%, rgba(10,10,10,.15) 38%, rgba(10,10,10,.88) 76%, var(--bg) 100%);
+}
+.hero-cnt{position:relative;z-index:2}
+.name-row{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.name-row h1{
+  font:800 30px/1.05 var(--d);
+  letter-spacing:-.03em;
+}
+.v-badge{
+  width:20px;height:20px;border-radius:50%;
+  background:#3b82f6;
+  color:#fff;
+  display:grid;place-items:center;
+  flex:none;
+}
+.role-tag{
+  margin-top:8px;
+  font:700 12px/1 var(--b);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ac);
+}
+.bio{
+  margin:12px auto 0;
+  max-width:340px;
+  font-size:14px;
+  line-height:1.5;
+  color:var(--mute);
+}
+
+/* stack de cards estilo referência */
+.stack{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:6px;
+}
+
+/* 1. Pílula principal com botão (estilo "My own link + I'm a button") */
+.pill-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:#f2f0eb;
+  color:#0a0a0a;
+  border-radius:99px;
+  padding:8px 8px 8px 10px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  transition:transform .2s ease;
+}
+.pill-card:active{transform:scale(.98)}
+.pill-ico{
+  width:42px;height:42px;border-radius:50%;
+  background:#0a0a0a;
+  color:var(--ac);
+  display:grid;place-items:center;
+  flex:none;
+}
+.pill-txt{
+  flex:1;
+  text-align:center;
+  font-weight:600;
+  font-size:15px;
+  letter-spacing:-.01em;
+}
+.pill-cta{
+  background:#0a0a0a;
+  color:var(--ac);
+  border-radius:99px;
+  padding:11px 18px;
+  font-size:13px;
+  font-weight:600;
+  flex:none;
+}
+
+/* 2. Card horizontal com imagem na esquerda (estilo "Link w/ image on the left") */
+.media-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:14px;
+  transition:border-color .25s,transform .2s;
+}
+.media-card:hover{border-color:rgba(216,255,62,.45)}
+.media-card:active{transform:scale(.985)}
+.media-th{
+  width:84px;height:84px;
+  border-radius:16px;
+  overflow:hidden;
+  background:#1c1c1c;
+  flex:none;
+  border:1px solid var(--line);
+}
+.media-th img{width:100%;height:100%;object-fit:cover}
+.media-info{flex:1;min-width:0}
+.media-info b{
+  display:block;
+  font:700 17px/1.2 var(--d);
+  margin-bottom:4px;
+}
+.media-info span{
+  display:block;
+  font-size:13px;
+  color:var(--mute);
+  line-height:1.4;
+}
+.media-arr{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--line);
+  display:grid;place-items:center;
+  font-size:14px;
+  color:var(--ac);
+  flex:none;
+}
+
+/* 3. Grid multi-coluna estilo bento inferior */
+.bento{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  align-items:stretch;
+  margin-top:2px;
+}
+.bento-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:10px 6px;
+}
+.bento-copy h2{
+  font:800 20px/1.1 var(--d);
+  letter-spacing:-.02em;
+  margin-bottom:8px;
+}
+.bento-copy p{
+  font-size:13px;
+  color:var(--mute);
+  line-height:1.45;
+}
+.bento-box{
+  background:var(--ac);
+  color:var(--ac-fg);
+  border-radius:24px;
+  padding:22px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:142px;
+  text-align:left;
+  transition:transform .2s;
+}
+.bento-box:active{transform:scale(.98)}
+.bento-box .top-i{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  opacity:.75;
+}
+.bento-box b{
+  font:800 18px/1.15 var(--d);
+  letter-spacing:-.02em;
+  margin-top:16px;
+}
+
+/* linha inferior de ações rápidas */
+.mini-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.mini-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--card-solid);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px 12px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--fg);
+  transition:border-color .25s,transform .2s;
+}
+.mini-btn:hover{border-color:var(--fg)}
+.mini-btn:active{transform:scale(.98)}
+
+.foot{
+  margin-top:28px;
+  text-align:center;
+  font-size:12px;
+  color:var(--mute);
+}
+
+/* modal briefing rápido */
+#bf{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(5,5,5,.86);
+  backdrop-filter:blur(14px);
+  display:none;align-items:flex-end;justify-content:center;
+  padding:16px;
+}
+#bf.open{display:flex}
+.bf-box{
+  width:100%;max-width:440px;
+  max-height:90svh;overflow-y:auto;
+  background:#121212;
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:24px 20px;
+  animation:up .28s ease;
+}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.bf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}
+.bf-top span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bf-top h3{font:800 24px/1.05 var(--d);margin-top:4px}
+.bf-x{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12px}
+.bf-grp{margin-bottom:18px}
+.bf-grp label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:12px;color:var(--fg)}
+.chip.on{background:var(--ac);color:var(--ac-fg);border-color:var(--ac);font-weight:600}
+.bf-in{
+  width:100%;border:1px solid var(--line);background:#0a0a0a;
+  border-radius:12px;padding:12px 14px;font-size:14px;color:var(--fg);outline:none;margin-bottom:10px;
+}
+.bf-in:focus{border-color:var(--ac)}
+textarea.bf-in{min-height:80px;resize:vertical;margin-bottom:0}
+.bf-submit{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;background:var(--ac);color:var(--ac-fg);
+  border-radius:99px;padding:16px;font-weight:600;font-size:14px;margin-top:6px;
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="topbar">
+    <a class="brand-pill" href="../index.html">
+      <img src="../public/images/logo.png" alt="MB Design">
+      <span>MB Design</span>
+    </a>
+    <div class="status-pill"><i class="dot"></i><span>Agenda aberta</span></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-bg">
+      <img src="../public/images/matheus.avif" alt="Matheus Braz">
+    </div>
+    <div class="hero-cnt">
+      <div class="name-row">
+        <h1>matheus_braz</h1>
+        <span class="v-badge" aria-label="Verificado">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+      </div>
+      <div class="role-tag">UI/UX &amp; Branding</div>
+      <p class="bio">Co-fundador da MB Design e Desenvolvimento. Interfaces, marcas e landing pages sob medida.</p>
+    </div>
+  </header>
+
+  <section class="stack" aria-label="Links principais">
+    <!-- 1. Pílula com botão estilo referência -->
+    <a class="pill-card" id="wa-direct" target="_blank" rel="noopener noreferrer">
+      <span class="pill-ico" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <span class="pill-txt">Falar no WhatsApp</span>
+      <span class="pill-cta">Chamar ↗</span>
+    </a>
+
+    <!-- 2. Card horizontal com miniatura na esquerda -->
+    <a class="media-card" href="../index.html">
+      <div class="media-th">
+        <img src="../public/images/pericia-menezes-01.png" alt="Capa do portfólio MB Design">
+      </div>
+      <div class="media-info">
+        <b>Portfólio Completo</b>
+        <span>Explore nossos cases de Branding, UI/UX e E-commerce.</span>
+      </div>
+      <span class="media-arr">↗</span>
+    </a>
+
+    <!-- 3. Bloco 2 colunas estilo bento inferior -->
+    <div class="bento">
+      <div class="bento-copy">
+        <h2>Design &amp; Código.</h2>
+        <p>Do conceito à página no ar, sem burocracia e focado em resultado.</p>
+      </div>
+      <button type="button" class="bento-box" id="open-bf">
+        <div class="top-i"><span>Orçamento</span><span>↗</span></div>
+        <b>Iniciar projeto agora</b>
+      </button>
+    </div>
+
+    <!-- 4. Ações secundárias -->
+    <div class="mini-row">
+      <button type="button" class="mini-btn" id="cp-mail">Copiar e-mail</button>
+      <a class="mini-btn" href="../index.html#sobre">Sobre o estúdio ↗</a>
+    </div>
+  </section>
+
+  <footer class="foot">© 2026 MB Design e Desenvolvimento</footer>
+</main>
+
+<!-- Modal Briefing Rápido -->
+<div id="bf" role="dialog" aria-modal="true" aria-label="Briefing rápido">
+  <div class="bf-box">
+    <div class="bf-top">
+      <div><span>Briefing rápido</span><h3>Conte sobre seu projeto</h3></div>
+      <button type="button" class="bf-x" id="bfx">Fechar ✕</button>
+    </div>
+    <div class="bf-grp">
+      <label>O que você precisa?</label>
+      <div class="chips" id="bf-srv">
+        <button type="button" class="chip on" data-val="Identidade Visual">Identidade Visual</button>
+        <button type="button" class="chip" data-val="UI/UX Design">UI/UX Design</button>
+        <button type="button" class="chip" data-val="Landing Page / Site">Landing Page</button>
+        <button type="button" class="chip" data-val="Social Media">Social Media</button>
+        <button type="button" class="chip" data-val="E-commerce">E-commerce</button>
+      </div>
+    </div>
+    <div class="bf-grp">
+      <label>Seus dados (opcional)</label>
+      <input class="bf-in" id="bf-name" type="text" placeholder="Seu nome ou marca">
+      <textarea class="bf-in" id="bf-desc" placeholder="Resumo rápido da ideia..."></textarea>
+    </div>
+    <a class="bf-submit" id="bf-wa" target="_blank" rel="noopener noreferrer">Enviar briefing no WhatsApp ↗</a>
+  </div>
+</div>
+
+<script>
+const CFG={
+  whatsapp:'5561998586700',
+  email:'mathbrazdesign@gmail.com',
+  directMsg:'Olá Matheus! Vim pelo link da bio da MB Design e gostaria de conversar sobre um projeto.'
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+$('#wa-direct').href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(CFG.directMsg)}`;
+
+$('#cp-mail').onclick=async()=>{
+  const btn=$('#cp-mail');
+  try{
+    await navigator.clipboard.writeText(CFG.email);
+    btn.textContent='E-mail copiado ✓';
+    setTimeout(()=>btn.textContent='Copiar e-mail',2200);
+  }catch{
+    location.href=`mailto:${CFG.email}`;
+  }
+};
+
+const bf=$('#bf'),bfWa=$('#bf-wa');
+function syncWa(){
+  const srvs=$$('#bf-srv .chip.on').map(x=>x.dataset.val).join(', ');
+  const name=$('#bf-name').value.trim();
+  const desc=$('#bf-desc').value.trim();
+  const lines=[
+    'Olá Matheus! Vim pelo link da bio da MB Design e Desenvolvimento.',
+    `• Projeto: ${srvs}`
+  ];
+  if(name)lines.push(`• Nome/Marca: ${name}`);
+  if(desc)lines.push(`• Ideia: ${desc}`);
+  bfWa.href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+$('#open-bf').onclick=()=>{syncWa();bf.classList.add('open')};
+$('#bfx').onclick=()=>bf.classList.remove('open');
+bf.addEventListener('click',e=>{if(e.target===bf)bf.classList.remove('open')});
+$$('#bf-srv .chip').forEach(ch=>ch.onclick=()=>{
+  ch.classList.toggle('on');
+  if(!$$('#bf-srv .chip.on').length)ch.classList.add('on');
+  syncWa();
+});
+['#bf-name','#bf-desc'].forEach(id=>$(id).addEventListener('input',syncWa));
+syncWa();
+</script>
+</body>
+</html>
